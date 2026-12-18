@@ -54,9 +54,9 @@ nav a{margin-right:14px}
   <h2>3. Account Identity &amp; License Verification</h2>
   <p>Reme offers a Free plan (up to 5 accounts) and paid Pro plans ($2.99/month, $10/year, or $19.99 lifetime) whose license automatically follows your signed-in Google account in Chrome or your local browser profile.</p>
   <ul>
-    <li><strong>Signed-in Google Account:</strong> Reme reads your Chrome profile's obfuscated Google Account ID and email via <code>chrome.identity.getProfileUserInfo</code> solely to pre-fill checkout and automatically associate/restore your Pro license across Chrome devices signed into that same Google account.</li>
+    <li><strong>Signed-in Google Account:</strong> Reme reads your Chrome profile's obfuscated Google Account ID and email via <code>chrome.identity.getProfileUserInfo</code> solely to associate and automatically restore your Pro license across Chrome devices signed into that same Google account.</li>
     <li><strong>Local Browser Profile (no Google sign-in):</strong> Reme generates a random anonymous profile ID (<code>profile:&lt;uuid&gt;</code>) and secret verification token stored only in <code>chrome.storage.local</code> to bind your Pro entitlement to that browser profile.</li>
-    <li><strong>Reme License API (Cloudflare Workers):</strong> Stores only minimal entitlement records (account key, plan tier, subscription/order status, renewal/expiry timestamp, optional receipt email, and Lemon Squeezy reference). It never receives vault credentials.</li>
+    <li><strong>Reme License API (Cloudflare Workers):</strong> Stores only minimal entitlement records (account key, plan tier, subscription/order status, renewal/expiry timestamp, optional email, backup recovery key, and PayPal transaction/subscription reference). It never receives vault credentials.</li>
   </ul>
 
   <h2>4. Browser Permissions &amp; Content Script Disclosure</h2>
@@ -68,11 +68,11 @@ nav a{margin-right:14px}
     <li><code>identity</code> &amp; <code>identity.email</code>: Reads the Chrome profile's signed-in Google account ID and email solely for Pro license binding and cross-device restoration.</li>
     <li><code>alarms</code>: Runs a lightweight periodic background check (every 12 hours) to keep subscription renewal/expiry state up to date.</li>
     <li><code>content_scripts</code> (<code>http://*/*</code>, <code>https://*/*</code> at <code>document_idle</code>): Runs locally in your browser to detect visible login forms, show an isolated Shadow DOM "Fill from Reme" button when your unlocked vault has a matching domain entry, and offer to save newly submitted logins. No page content or browsing history ever leaves your browser.</li>
-    <li><code>host_permissions</code> (<code>https://api.lemonsqueezy.com/*</code> and <code>https://reme-license-api.thienbao-trang97.workers.dev/*</code>): Used solely for Pro license verification, license key activation/deactivation, and reading the HTTP <code>Date</code> header for RFC 6238 TOTP clock-drift calibration.</li>
+    <li><code>host_permissions</code> (<code>https://reme-license-api.thienbao-trang97.workers.dev/*</code>): Used solely for Pro entitlement verification, recovery key restoration, Profile-to-Google linking, and reading the HTTP <code>Date</code> header for RFC 6238 TOTP clock-drift calibration.</li>
   </ul>
 
   <h2>5. Third-Party Payment Processing</h2>
-  <p>All Pro purchases are processed by <strong>Lemon Squeezy</strong> as Merchant of Record. Payment card information and billing details are handled directly by Lemon Squeezy under PCI-DSS compliance and are never accessible to Reme. See <a href="https://www.lemonsqueezy.com/privacy" rel="noopener">Lemon Squeezy Privacy Policy</a>.</p>
+  <p>All Pro purchases are processed directly through <strong>PayPal</strong>. Payment card information, PayPal credentials, and billing details are handled directly by PayPal under PCI-DSS compliance and are never accessible to Reme. See the <a href="https://www.paypal.com/webapps/mpp/ua/privacy-full" rel="noopener">PayPal Privacy Statement</a>.</p>
 
   <h2>6. Data Retention &amp; Deletion</h2>
   <p>You can delete individual accounts in Reme's dashboard, erase your optional synced cloud copy via <em>Settings → Delete Cloud Copy</em>, or uninstall Reme to remove all local vault data. To request deletion of your license binding record from the Reme License API, email us below.</p>
