@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy — Reme</title>
+<style>
+:root{--bg:#090d16;--card:#0f172a;--ink:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--border:rgba(255,255,255,.1)}
+@media (prefers-color-scheme:light){:root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--accent:#0284c7;--border:#e2e8f0}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+main{max-width:780px;margin:0 auto;padding:42px 20px 64px}
+h1{font-size:30px;margin:0 0 6px}
+h2{font-size:19px;margin:28px 0 10px;padding-top:14px;border-top:1px solid var(--border)}
+p,li{color:var(--muted)}
+strong,b{color:var(--ink)}
+code{background:var(--card);padding:2px 6px;border-radius:5px;border:1px solid var(--border);font-size:13px;color:var(--ink)}
+a{color:var(--accent)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:24px}
+nav{margin-bottom:22px;font-size:13px}
+nav a{margin-right:14px}
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="./index.html">← Reme Legal</a><a href="./terms.html">Terms</a><a href="./support.html">Support</a></nav>
+  <h1>Privacy Policy for Reme</h1>
+  <div class="meta">
+    <strong>Effective Date:</strong> December 18, 2026 &nbsp;·&nbsp;
+    <strong>Last Updated:</strong> December 18, 2026<br>
+    <strong>Product:</strong> Reme — Password &amp; 2FA Vault (Chrome &amp; Edge Extension) &nbsp;·&nbsp;
+    <strong>Publisher:</strong> Unik Studio
+  </div>
+
+  <h2>1. Introduction</h2>
+  <p>Reme ("we", "our", or "the extension"), published by <strong>Unik Studio</strong>, is a zero-knowledge password manager and RFC 6238 2FA TOTP generator for Chrome and Chromium browsers. We adhere strictly to the <strong>Google Chrome Web Store User Data Policy</strong>, including its <strong>Limited Use</strong> requirements.</p>
+
+  <h2>2. Zero-Knowledge Vault Architecture</h2>
+  <p>Your saved passwords, usernames, notes, and 2FA TOTP secret keys are encrypted strictly on your device using <strong>AES-GCM 256-bit encryption</strong> with a key derived from your master passphrase via <strong>PBKDF2-SHA256 (600,000 iterations)</strong>.</p>
+  <p><strong>What We NEVER Collect or Receive:</strong></p>
+  <ul>
+    <li>We never receive, store, read, or transmit your master passphrase.</li>
+    <li>We never receive, store, read, or transmit your saved website passwords, usernames, notes, or 2FA secret keys to Reme servers.</li>
+    <li>We never collect or transmit your browsing history, page contents, or keystrokes.</li>
+    <li>We never use third-party analytics, tracking pixels, behavioral advertising, or data brokers.</li>
+    <li>We never sell, rent, or transfer user data to third parties.</li>
+  </ul>
+  <p><strong>Where Your Vault Data Lives:</strong></p>
+  <ul>
+    <li><strong>Local Encrypted Vault (<code>chrome.storage.local</code>):</strong> Encrypted ciphertext (<code>sealedVault</code>) is stored in your browser's extension storage sandbox. The temporary unlocked session key lives only in <code>chrome.storage.session</code> and is cleared when you lock Reme or close the browser.</li>
+    <li><strong>Optional Pro Encrypted Google Sync (<code>chrome.storage.sync</code>):</strong> Pro users who explicitly turn on Encrypted Google Sync synchronize <strong>only AES-GCM encrypted ciphertext chunks</strong> through their own Google Chrome sync storage. Neither Google nor Unik Studio can decrypt your vault without your master passphrase.</li>
+  </ul>
+
+  <h2>3. Account Identity &amp; License Verification</h2>
+  <p>Reme offers a Free plan (up to 5 accounts) and paid Pro plans ($2.99/month, $10/year, or $19.99 lifetime) whose license automatically follows your signed-in Google account in Chrome or your local browser profile.</p>
+  <ul>
+    <li><strong>Signed-in Google Account:</strong> Reme reads your Chrome profile's obfuscated Google Account ID and email via <code>chrome.identity.getProfileUserInfo</code> solely to pre-fill checkout and automatically associate/restore your Pro license across Chrome devices signed into that same Google account.</li>
+    <li><strong>Local Browser Profile (no Google sign-in):</strong> Reme generates a random anonymous profile ID (<code>profile:&lt;uuid&gt;</code>) and secret verification token stored only in <code>chrome.storage.local</code> to bind your Pro entitlement to that browser profile.</li>
+    <li><strong>Reme License API (Cloudflare Workers):</strong> Stores only minimal entitlement records (account key, plan tier, subscription/order status, renewal/expiry timestamp, optional receipt email, and Lemon Squeezy reference). It never receives vault credentials.</li>
+  </ul>
+
+  <h2>4. Browser Permissions &amp; Content Script Disclosure</h2>
+  <ul>
+    <li><code>storage</code>: Stores your encrypted local vault, temporary unlocked session key, cached license state, and optional Pro encrypted vault chunks in <code>chrome.storage.sync</code>.</li>
+    <li><code>activeTab</code>: Reads the active tab URL only when you open the Reme popup so matching saved logins can be shown for the current site.</li>
+    <li><code>scripting</code>: Fallback script injection into the active tab only when you explicitly click "Auto Login" or "Fill Form" on a tab that was open prior to installation/update.</li>
+    <li><code>clipboardWrite</code>: Copies an email, password, or generated 6-digit TOTP code to your clipboard when you click Copy.</li>
+    <li><code>identity</code> &amp; <code>identity.email</code>: Reads the Chrome profile's signed-in Google account ID and email solely for Pro license binding and cross-device restoration.</li>
+    <li><code>alarms</code>: Runs a lightweight periodic background check (every 12 hours) to keep subscription renewal/expiry state up to date.</li>
+    <li><code>content_scripts</code> (<code>http://*/*</code>, <code>https://*/*</code> at <code>document_idle</code>): Runs locally in your browser to detect visible login forms, show an isolated Shadow DOM "Fill from Reme" button when your unlocked vault has a matching domain entry, and offer to save newly submitted logins. No page content or browsing history ever leaves your browser.</li>
+    <li><code>host_permissions</code> (<code>https://api.lemonsqueezy.com/*</code> and <code>https://reme-license-api.thienbao-trang97.workers.dev/*</code>): Used solely for Pro license verification, license key activation/deactivation, and reading the HTTP <code>Date</code> header for RFC 6238 TOTP clock-drift calibration.</li>
+  </ul>
+
+  <h2>5. Third-Party Payment Processing</h2>
+  <p>All Pro purchases are processed by <strong>Lemon Squeezy</strong> as Merchant of Record. Payment card information and billing details are handled directly by Lemon Squeezy under PCI-DSS compliance and are never accessible to Reme. See <a href="https://www.lemonsqueezy.com/privacy" rel="noopener">Lemon Squeezy Privacy Policy</a>.</p>
+
+  <h2>6. Data Retention &amp; Deletion</h2>
+  <p>You can delete individual accounts in Reme's dashboard, erase your optional synced cloud copy via <em>Settings → Delete Cloud Copy</em>, or uninstall Reme to remove all local vault data. To request deletion of your license binding record from the Reme License API, email us below.</p>
+
+  <h2>7. Chrome Web Store Limited Use Compliance</h2>
+  <p>The use of information received from Google APIs and browser permissions adheres strictly to the Google Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+
+  <h2>8. Contact</h2>
+  <p>Unik Studio<br>Email: <a href="mailto:paulthien97@gmail.com">paulthien97@gmail.com</a><br>Support: <a href="./support.html">https://paulthien97-ai.github.io/reme-legal/support.html</a></p>
+</main>
+</body>
+</html>
