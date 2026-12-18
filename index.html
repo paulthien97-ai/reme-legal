@@ -3,47 +3,434 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reme — Zero-Knowledge Password &amp; 2FA Vault</title>
+<title>Reme — Zero-Knowledge Password Manager, 2FA TOTP &amp; Visa Card Vault for Chrome &amp; Edge</title>
+<meta name="description" content="Reme is a zero-knowledge AES-256-GCM password manager with built-in RFC 6238 2FA TOTP authenticator, Bitwarden-style inline autofill, strong password generator, encrypted Visa/Mastercard vault, Side Panel &amp; Always-on-Top window for Chrome and Edge.">
+<meta name="keywords" content="password manager chrome extension, 2FA TOTP authenticator chrome, Bitwarden alternative, zero knowledge password vault, autofill password and 2FA, always on top password manager, chrome side panel password vault, encrypted visa card autofill">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#090d16">
+<link rel="icon" type="image/png" href="./assets/icon.png">
+<link rel="canonical" href="https://paulthien97-ai.github.io/reme-legal/">
+<link rel="alternate" hreflang="en" href="https://paulthien97-ai.github.io/reme-legal/">
+<link rel="alternate" hreflang="vi" href="https://paulthien97-ai.github.io/reme-legal/vi.html">
+<link rel="alternate" hreflang="x-default" href="https://paulthien97-ai.github.io/reme-legal/">
+
+<!-- Open Graph / Facebook / LinkedIn -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reme — Unik Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:url" content="https://paulthien97-ai.github.io/reme-legal/">
+<meta property="og:title" content="Reme — Zero-Knowledge Password &amp; 2FA Vault for Chrome &amp; Edge">
+<meta property="og:description" content="Bitwarden-style inline autofill, free built-in 2FA TOTP codes, AES-256-GCM encrypted Visa/Mastercard cards, Side Panel &amp; Always-on-Top PiP. Free forever or $19.99 Lifetime Pro.">
+<meta property="og:image" content="https://paulthien97-ai.github.io/reme-legal/assets/og-cover.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta property="og:image:alt" content="Reme Password & 2FA Vault Chrome Extension">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reme — Zero-Knowledge Password &amp; 2FA Vault for Chrome &amp; Edge">
+<meta name="twitter:description" content="AES-256-GCM vault + built-in 2FA TOTP + strong password &amp; confirm autofill + Always-on-Top window. Free or $19.99 Lifetime Pro.">
+<meta name="twitter:image" content="https://paulthien97-ai.github.io/reme-legal/assets/og-cover.png">
+
+<!-- Structured Data: SoftwareApplication + Pricing Offers -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Reme — Password & 2FA Vault",
+  "alternateName": "Reme Password Manager",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Chrome, Microsoft Edge, Brave, Arc (Windows, macOS, Linux)",
+  "softwareVersion": "2.3.0",
+  "url": "https://paulthien97-ai.github.io/reme-legal/",
+  "installUrl": "https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn",
+  "image": "https://paulthien97-ai.github.io/reme-legal/assets/og-cover.png",
+  "screenshot": [
+    "https://paulthien97-ai.github.io/reme-legal/assets/01-popup-2fa-autofill.png",
+    "https://paulthien97-ai.github.io/reme-legal/assets/02-dashboard-manager.png",
+    "https://paulthien97-ai.github.io/reme-legal/assets/05-live-web-vault.png"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Unik Studio",
+    "email": "paulthien97@gmail.com"
+  },
+  "description": "Zero-knowledge AES-GCM 256-bit password manager with built-in RFC 6238 2FA TOTP authenticator, Bitwarden-style inline autofill, encrypted payment cards, Side Panel, and Always-on-Top floating window.",
+  "offers": [
+    { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Pro Monthly", "price": "2.99", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Pro Annual", "price": "10.00", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Pro Lifetime", "price": "19.99", "priceCurrency": "USD" }
+  ]
+}
+</script>
+
+<!-- Structured Data: FAQPage for Google Rich Results -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Reme really zero-knowledge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All passwords, 2FA TOTP seeds, and payment cards are encrypted locally in your browser using AES-GCM 256-bit (v2 AAD context binding) with a key derived from your master passphrase via PBKDF2-SHA256 (600,000 iterations). Unik Studio servers never receive your master passphrase or vault secrets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Reme include a free built-in 2FA TOTP authenticator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Even on the Free plan, Reme generates live RFC 6238 6-digit 2FA codes with automatic clock-drift calibration, fills 6-box split OTP inputs, and automatically copies the active OTP code to your clipboard during 2-step logins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is Reme different from Bitwarden or Chrome Password Manager?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reme includes a free built-in 2FA TOTP authenticator (paid in Bitwarden), supports three persistent window modes including Chrome Side Panel, Bitwarden-style Pop-out, and a native Always-on-Top PiP window, offers a one-time $19.99 Lifetime Pro option, and enforces strict zero-knowledge AES-256-GCM encryption with anti-phishing form-hijack and opacity-0 trap protection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Reme securely save and autofill Visa and Mastercard cards?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Reme validates cards with Luhn Mod-10 checksums, encrypts card numbers and CVV locally with AES-256-GCM AAD v2, restricts card autofill strictly to HTTPS pages, always asks explicit confirmation before saving, and never auto-submits payment buttons."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Reme Pro licensing work across devices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your Pro license ($2.99/mo, $10/yr, or $19.99 lifetime via PayPal) automatically binds to your signed-in Chrome Google Account so Pro follows you to every device. If you don't sign in to Chrome, it binds locally to your browser profile and can be linked to Google or restored with a REME recovery key anytime."
+      }
+    }
+  ]
+}
+</script>
+
 <style>
-:root{--bg:#090d16;--card:#0f172a;--ink:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--border:rgba(255,255,255,.1)}
-@media (prefers-color-scheme:light){:root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--accent:#0284c7;--border:#e2e8f0}}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
-main{max-width:760px;margin:0 auto;padding:48px 20px}
-h1{font-size:32px;margin:0 0 8px}
-p{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:28px 0}
-.card{display:block;text-decoration:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;color:var(--ink)}
-.card:hover{border-color:var(--accent)}
-.card b{display:block;font-size:16px;margin-bottom:4px;color:var(--accent)}
-.card span{font-size:13px;color:var(--muted)}
-footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
-a{color:var(--accent)}
+:root{--bg:#060a14;--surface:#0f172a;--surface2:#162036;--ink:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--indigo:#6366f1;--emerald:#34d399;--gold:#f59e0b;--border:rgba(148,163,184,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+header.nav{position:sticky;top:0;z-index:40;background:rgba(6,10,20,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink);text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:8px}
+.nav-links{display:flex;align-items:center;gap:18px;font-size:13.5px;font-weight:600;flex-wrap:wrap}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+.lang-pill{border:1px solid var(--border);padding:4px 10px;border-radius:999px;font-size:12px;color:var(--ink)!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none;transition:transform .14s,filter .14s;cursor:pointer;border:1px solid transparent}
+.btn:hover{text-decoration:none;filter:brightness(1.08);transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,#0284c7,#4f46e5);color:#fff;box-shadow:0 10px 28px rgba(14,165,233,.28)}
+.btn-outline{background:var(--surface);color:var(--ink);border-color:var(--border)}
+.btn-sm{padding:7px 14px;font-size:12.5px;border-radius:8px}
+
+.hero{padding:64px 0 46px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(56,189,248,.16),transparent 58%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(16,185,129,.12);color:var(--emerald);border:1px solid rgba(16,185,129,.32);margin-bottom:18px}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.12;letter-spacing:-.03em;max-width:860px;margin:0 auto 16px}
+.grad{background:linear-gradient(135deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{font-size:clamp(15px,2vw,18px);color:var(--muted);max-width:720px;margin:0 auto 26px}
+.hero-cta{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.trust-row{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:36px}
+.hero-media{max-width:960px;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid var(--border);box-shadow:0 28px 80px rgba(0,0,0,.6)}
+.hero-media img{width:100%;height:auto;display:block}
+
+section{padding:56px 0;border-top:1px solid rgba(148,163,184,.08)}
+h2{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.02em;margin-bottom:10px;text-align:center}
+.sec-sub{color:var(--muted);text-align:center;max-width:660px;margin:0 auto 32px;font-size:15px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:16px;color:var(--ink)}
+.card p{font-size:13.5px;color:var(--muted)}
+.tag{display:inline-block;width:fit-content;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--accent)}
+
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.shot{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.shot img{width:100%;height:auto;display:block}
+.shot figcaption{padding:11px 14px;font-size:12.5px;color:var(--muted)}
+
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--border)}
+thead th{background:var(--surface2);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tbody tr:last-child td{border-bottom:none}
+.yes{color:var(--emerald);font-weight:800}
+.no{color:#64748b}
+
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}
+.price-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px 20px;display:flex;flex-direction:column;gap:10px}
+.price-card.featured{border-color:rgba(245,158,11,.65);background:linear-gradient(180deg,rgba(245,158,11,.12),var(--surface))}
+.price-val{font-size:32px;font-weight:900;letter-spacing:-.02em}
+.price-val span{font-size:13px;font-weight:600;color:var(--muted)}
+.price-card ul{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--muted);margin:8px 0 14px;flex:1}
+.price-card li::before{content:"✓ ";color:var(--emerald);font-weight:800}
+
+.faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:15px 18px}
+summary{font-weight:700;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::after{content:"+";color:var(--accent);font-size:18px;font-weight:800}
+details[open] summary::after{content:"−"}
+details p{margin-top:10px;font-size:13.5px;color:var(--muted)}
+
+footer{border-top:1px solid var(--border);padding:34px 0;font-size:13px;color:var(--muted)}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<main>
-  <h1>Reme — Password &amp; 2FA Vault</h1>
-  <p>Zero-knowledge AES-GCM 256-bit password manager with built-in RFC 6238 2FA TOTP authenticator and 1-click auto-fill for Chrome &amp; Edge. Published by <strong>Unik Studio</strong>.</p>
-
-  <div class="grid">
-    <a class="card" href="./privacy.html">
-      <b>Privacy Policy</b>
-      <span>Zero-knowledge encryption, Chrome permissions, and Google Account / Profile licensing disclosure.</span>
-    </a>
-    <a class="card" href="./terms.html">
-      <b>Terms of Service</b>
-      <span>Free plan, Pro Monthly ($2.99/mo), Pro Annual ($10/yr), and Pro Lifetime ($19.99) licensing terms.</span>
-    </a>
-    <a class="card" href="./support.html">
-      <b>Support &amp; Billing Help</b>
-      <span>Contact Unik Studio, restore a Pro purchase, manage subscriptions, or request data deletion.</span>
-    </a>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="./"><img src="./assets/icon.png" alt="Reme icon" width="30" height="30"><span>Reme Vault</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#security">Security</a>
+      <a href="#compare">Compare</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="lang-pill" href="./vi.html" hreflang="vi">🇻🇳 Tiếng Việt</a>
+      <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn" target="_blank" rel="noopener">Add to Chrome — Free</a>
+    </nav>
   </div>
+</header>
 
-  <footer>
-    Unik Studio · Contact: <a href="mailto:paulthien97@gmail.com">paulthien97@gmail.com</a>
-  </footer>
+<main>
+  <section class="hero" style="border-top:none">
+    <div class="container">
+      <div class="eyebrow">Zero-Knowledge AES-256-GCM · Built-In 2FA · Chrome &amp; Edge</div>
+      <h1>The <span class="grad">Bitwarden-Grade</span> Password, 2FA &amp; Card Vault Built for Speed</h1>
+      <p class="lead">Auto-fill logins, 6-box 2FA TOTP codes, strong signup passwords, and encrypted Visa/Mastercard cards right inside Chrome &amp; Edge — with native Side Panel, Pop-out, and Always-on-Top floating window.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn" target="_blank" rel="noopener">Install on Chrome Web Store (Free)</a>
+        <a class="btn btn-outline" href="#security">Read Security Architecture</a>
+      </div>
+      <div class="trust-row">
+        <span>✓ 100% Zero-Knowledge Local Encryption</span>
+        <span>✓ Free Built-In 2FA Authenticator</span>
+        <span>✓ No Tracking · No Ads</span>
+        <span>✓ Optional $19.99 Lifetime Pro</span>
+      </div>
+      <div class="hero-media">
+        <img src="./assets/01-popup-2fa-autofill.png" alt="Reme Chrome Extension popup showing live 2FA TOTP codes and 1-click autofill" width="1280" height="800" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <h2>Everything You Need to Sign In Faster &amp; Safer</h2>
+      <p class="sec-sub">Engineered for AI power users (ChatGPT, Claude, Gemini), developers, and everyday browsing without grabbing your phone for 2FA codes.</p>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">Inline Autofill</span>
+          <h3>Auto-Suggest, 1-Click Auto-Login &amp; Ctrl+Shift+L</h3>
+          <p>Clicking an email or password field auto-opens matching logins inside an isolated Shadow DOM menu. Click once to fill, or hit ⚡ for 1-click Auto-Login.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Built-In 2FA</span>
+          <h3>Live RFC 6238 2FA TOTP Authenticator (Free)</h3>
+          <p>Generates real-time 6-digit codes with countdown rings, clock-drift calibration, 6-box split OTP autofill, and automatic clipboard copy on 2-step logins.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Smart Signup</span>
+          <h3>Strong Password + Confirm Auto-Fill</h3>
+          <p>Automatically detects registration and change-password forms, previews a high-entropy 18-character password, and fills both New Password and Confirm Password together.</p>
+        </article>
+        <article class="card">
+          <span class="tag">2-Step Capture</span>
+          <h3>Remembers 1-Step &amp; 2-Step Logins</h3>
+          <p>Captures Step 1 email on Google, ChatGPT, and Microsoft login flows, pairs it with Step 2 password, and survives page redirects with a 1-click Save/Update bar.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Payment Cards</span>
+          <h3>Encrypted Visa, Mastercard, Amex &amp; JCB</h3>
+          <p>Luhn-validated checkout autofill and explicit 1-click Save Card prompts strictly on HTTPS pages — never silently captured and never auto-submitting payments.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Window Modes</span>
+          <h3>Side Panel, Pop-Out &amp; Always on Top</h3>
+          <p>Dock Reme permanently in Chrome's Side Panel, pop out a Bitwarden-style standalone window, or pin an OS-level Always-on-Top PiP window that tracks your active tab.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Inside the Reme Vault</h2>
+      <p class="sec-sub">Clean dark workspace designed for instant search, live 2FA rings, Chrome CSV / Bitwarden JSON import, and zero-knowledge encrypted Google Sync.</p>
+      <div class="shots">
+        <figure class="shot">
+          <img src="./assets/05-live-web-vault.png" alt="Reme full-page Web Vault Dashboard with categories and live 2FA codes" loading="lazy" width="1280" height="800">
+          <figcaption>Full-page Web Vault Dashboard with Bulk Quick-Add, Payment Cards &amp; Security Health Audit.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./assets/03-pro-plans-google-sync.png" alt="Reme Pro plans and Google Account or Profile licensing" loading="lazy" width="1280" height="800">
+          <figcaption>License follows your signed-in Google Account or local browser profile — with PayPal Pro plans.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="security">
+    <div class="container">
+      <h2>Defense-in-Depth Zero-Knowledge Security</h2>
+      <p class="sec-sub">Audited against real-world browser password manager threats — your secrets never touch Unik Studio servers.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>AES-256-GCM v2 + AAD + PBKDF2 (600,000)</h3>
+          <p>Logins and Payment Cards use distinct AES-GCM Authenticated Associated Data (AAD) contexts and fresh 12-byte random IVs, preventing ciphertext swapping or tampering.</p>
+        </article>
+        <article class="card">
+          <h3>Anti-Phishing &amp; Anti-Clickjacking</h3>
+          <p>Blocks HTTP downgrade attacks, invisible <code>opacity:0</code> trap inputs, cross-origin form-action hijacking, punycode (<code>xn--</code>) spoof domains, and multi-tenant <code>github.io</code> / <code>com.vn</code> leakage.</p>
+        </article>
+        <article class="card">
+          <h3>Offline Vault Security Health &amp; Re-Keying</h3>
+          <p>Scores weak/reused passwords, HTTP links, missing 2FA, and expiring cards 100% locally. Includes brute-force unlock backoff, 45s clipboard auto-clear, and atomic Master Passphrase re-keying.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="container">
+      <h2>How Reme Compares</h2>
+      <p class="sec-sub">Modern security + built-in 2FA + Always-on-Top convenience with simple lifetime pricing.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Reme Vault</th>
+              <th>Bitwarden</th>
+              <th>Chrome Built-in</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Zero-Knowledge AES-256-GCM (PBKDF2 600k)</td><td class="yes">✓ Yes (+ AAD v2)</td><td class="yes">✓ Yes</td><td class="no">Optional setup</td></tr>
+            <tr><td>Built-In 2FA TOTP Authenticator on Free Plan</td><td class="yes">✓ Included Free</td><td class="no">Paid only</td><td class="no">✗ No</td></tr>
+            <tr><td>Pop-Out Window + Chrome Side Panel + Always on Top PiP</td><td class="yes">✓ All 3 Modes</td><td class="no">Pop-out only</td><td class="no">✗ No</td></tr>
+            <tr><td>Encrypted Visa/Mastercard Autofill (HTTPS-only, Luhn)</td><td class="yes">✓ Yes</td><td class="yes">✓ Yes</td><td class="yes">✓ Yes</td></tr>
+            <tr><td>Import Chrome CSV, Bitwarden JSON &amp; Bulk <code>email|pass|2fa</code></td><td class="yes">✓ Yes</td><td class="no">No quick-paste</td><td class="no">CSV only</td></tr>
+            <tr><td>One-Time Lifetime License Option</td><td class="yes">✓ $19.99 once</td><td class="no">Subscription only</td><td class="no">N/A</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <h2>Simple, Transparent Pricing</h2>
+      <p class="sec-sub">Start free with full encryption &amp; 2FA. Upgrade via PayPal whenever you need unlimited items and encrypted Google Sync. No data lockout ever.</p>
+      <div class="pricing">
+        <div class="price-card">
+          <span class="tag">Starter</span>
+          <h3>Free</h3>
+          <div class="price-val">$0 <span>forever</span></div>
+          <ul>
+            <li>Up to 5 encrypted logins &amp; 2 cards</li>
+            <li>Built-in 2FA TOTP &amp; 6-box autofill</li>
+            <li>Strong password generator</li>
+            <li>Side Panel, Pop-out &amp; Always on Top</li>
+            <li>Encrypted JSON backup &amp; Security Health</li>
+          </ul>
+          <a class="btn btn-outline" href="https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn" target="_blank" rel="noopener">Install Free</a>
+        </div>
+        <div class="price-card">
+          <span class="tag">Flexible</span>
+          <h3>Pro Monthly</h3>
+          <div class="price-val">$2.99 <span>/ month</span></div>
+          <ul>
+            <li>Unlimited logins, 2FA &amp; payment cards</li>
+            <li>Optional Zero-Knowledge Google Sync</li>
+            <li>Follows your Google Account or Profile</li>
+            <li>Cancel anytime in PayPal</li>
+          </ul>
+          <a class="btn btn-outline" href="https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn" target="_blank" rel="noopener">Get Reme</a>
+        </div>
+        <div class="price-card">
+          <span class="tag" style="background:rgba(16,185,129,.16);color:#34d399">Save 72%</span>
+          <h3>Pro Annual</h3>
+          <div class="price-val">$10 <span>/ year</span></div>
+          <ul>
+            <li>Everything in Pro Monthly</li>
+            <li>Only $0.83/month billed yearly</li>
+            <li>Zero-Knowledge Google Sync across PCs</li>
+            <li>Backup REME recovery key included</li>
+          </ul>
+          <a class="btn btn-outline" href="https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn" target="_blank" rel="noopener">Get Reme</a>
+        </div>
+        <div class="price-card featured">
+          <span class="tag" style="background:#f59e0b;color:#090d16">Best Value</span>
+          <h3>Pro Lifetime</h3>
+          <div class="price-val">$19.99 <span>one-time</span></div>
+          <ul>
+            <li>Pay once, own Reme Pro forever</li>
+            <li>Unlimited encrypted logins, 2FA &amp; cards</li>
+            <li>Zero-Knowledge Encrypted Google Sync</li>
+            <li>No recurring fees — follows your account</li>
+          </ul>
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn" target="_blank" rel="noopener">Install &amp; Unlock Lifetime</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <p class="sec-sub">Clear answers on zero-knowledge encryption, Chrome permissions, 2FA, cards, and PayPal licensing.</p>
+      <div class="faq">
+        <details open>
+          <summary>Is Reme really zero-knowledge? Can Unik Studio see my passwords or Visa card?</summary>
+          <p>Never. Your logins, 2FA seeds, and payment cards are encrypted locally inside Chrome using AES-GCM 256-bit (v2 AAD) derived from your master passphrase with 600,000 PBKDF2-SHA256 iterations. Our Cloudflare Worker handles only Pro license verification and never receives vault data.</p>
+        </details>
+        <details>
+          <summary>Does Reme include a free 2FA TOTP authenticator?</summary>
+          <p>Yes! Unlike password managers that lock TOTP behind a paid tier, Reme's RFC 6238 2FA authenticator, live countdown rings, 6-box split OTP autofill, and auto-copy on fill are included even on the Free plan.</p>
+        </details>
+        <details>
+          <summary>How does Always on Top / Side Panel / Pop-out work?</summary>
+          <p>Click the Side Panel icon to dock Reme beside every tab, the Pop-out icon for a Bitwarden-style standalone window, or the Pin icon to lock Reme into an OS-level Always-on-Top floating window (Document PiP). Detached windows automatically track your active browser tab.</p>
+        </details>
+        <details>
+          <summary>What happens if my Pro subscription expires?</summary>
+          <p>You are NEVER locked out of your vault. All previously saved logins, 2FA codes, and cards remain 100% readable, autofillable, editable, and exportable. Only adding new items above the Free slots requires renewing Pro.</p>
+        </details>
+        <details>
+          <summary>How do I move my data from Chrome Password Manager or Bitwarden?</summary>
+          <p>Open Reme Settings or the Full Vault Dashboard → click <strong>Import</strong> and pick your Chrome <code>.csv</code> or Bitwarden <code>.json</code> export file. Reme imports and encrypts everything locally in seconds.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="container foot-inner">
+    <div><strong>Reme — Password &amp; 2FA Vault</strong> · Published by Unik Studio · Contact: <a href="mailto:paulthien97@gmail.com">paulthien97@gmail.com</a></div>
+    <div class="foot-links">
+      <a href="./vi.html">Tiếng Việt</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+      <a href="./support.html">Support</a>
+      <a href="https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn" target="_blank" rel="noopener">Chrome Web Store</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

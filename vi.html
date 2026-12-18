@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reme — Tiện Ích Quản Lý Mật Khẩu, 2FA TOTP &amp; Thẻ Visa Bảo Mật AES-256 cho Chrome &amp; Edge</title>
+<meta name="description" content="Reme là tiện ích quản lý mật khẩu Zero-Knowledge AES-256-GCM tích hợp sẵn mã 2FA TOTP, tự động điền kiểu Bitwarden, gợi ý Strong Password, lưu thẻ Visa/Mastercard, ghim Side Panel và cửa sổ Always on Top cho Chrome &amp; Edge.">
+<meta name="keywords" content="quản lý mật khẩu chrome, tạo mã 2FA trên chrome, thay thế Bitwarden, tự động điền mật khẩu 2FA, lưu thẻ visa bảo mật, tiện ích 2FA TOTP, always on top password manager">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#090d16">
+<link rel="icon" type="image/png" href="./assets/icon.png">
+<link rel="canonical" href="https://paulthien97-ai.github.io/reme-legal/vi.html">
+<link rel="alternate" hreflang="en" href="https://paulthien97-ai.github.io/reme-legal/">
+<link rel="alternate" hreflang="vi" href="https://paulthien97-ai.github.io/reme-legal/vi.html">
+<link rel="alternate" hreflang="x-default" href="https://paulthien97-ai.github.io/reme-legal/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reme — Unik Studio">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://paulthien97-ai.github.io/reme-legal/vi.html">
+<meta property="og:title" content="Reme — Quản Lý Mật Khẩu, 2FA TOTP &amp; Thẻ Visa Chuẩn Zero-Knowledge">
+<meta property="og:description" content="Tự động điền &amp; đăng nhập 1-click kiểu Bitwarden, tích hợp sẵn 2FA miễn phí, gợi ý mật khẩu mạnh, lưu thẻ Visa mã hóa AES-256, ghim Side Panel &amp; Always on Top.">
+<meta property="og:image" content="https://paulthien97-ai.github.io/reme-legal/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reme — Quản Lý Mật Khẩu, 2FA &amp; Thẻ Visa cho Chrome &amp; Edge">
+<meta name="twitter:description" content="Mã hóa AES-256-GCM tại máy, 2FA TOTP miễn phí, Always on Top, chống phishing &amp; clickjacking. Miễn phí hoặc Pro trọn đời $19.99.">
+<meta name="twitter:image" content="https://paulthien97-ai.github.io/reme-legal/assets/og-cover.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Reme — Password & 2FA Vault",
+  "inLanguage": "vi",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Chrome, Microsoft Edge, Brave",
+  "softwareVersion": "2.3.0",
+  "url": "https://paulthien97-ai.github.io/reme-legal/vi.html",
+  "installUrl": "https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn",
+  "image": "https://paulthien97-ai.github.io/reme-legal/assets/og-cover.png",
+  "publisher": { "@type": "Organization", "name": "Unik Studio", "email": "paulthien97@gmail.com" },
+  "offers": [
+    { "@type": "Offer", "name": "Miễn phí", "price": "0", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Pro Tháng", "price": "2.99", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Pro Năm", "price": "10.00", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Pro Vĩnh viễn", "price": "19.99", "priceCurrency": "USD" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Reme có an toàn không? Máy chủ có đọc được mật khẩu hay thẻ Visa của tôi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không bao giờ. Toàn bộ mật khẩu, mã 2FA và thẻ Visa/Mastercard được mã hóa trực tiếp trên trình duyệt của bạn bằng AES-GCM 256-bit (AAD v2) + PBKDF2-SHA256 600.000 vòng. Máy chủ Reme chỉ xác thực bản quyền Pro, không bao giờ nhận hay lưu dữ liệu mật khẩu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bản Miễn phí có được dùng 2FA TOTP và tự động điền không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Bản Miễn phí đã có đầy đủ bộ sinh mã 2FA TOTP 6 số chuẩn RFC 6238, điền 6 ô OTP rời, tự động điền & đăng nhập 1-click, gợi ý mật khẩu mạnh và sao lưu JSON mã hóa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mua gói Pro qua PayPal thì đổi máy tính có mất bản quyền không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Bản quyền Pro tự động đi theo tài khoản Google đang đăng nhập Chrome (hoặc gắn vào Profile cục bộ nếu chưa đăng nhập Google), kèm mã khôi phục REME để kích hoạt lại bất cứ lúc nào."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root{--bg:#060a14;--surface:#0f172a;--surface2:#162036;--ink:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--emerald:#34d399;--gold:#f59e0b;--border:rgba(148,163,184,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+header.nav{position:sticky;top:0;z-index:40;background:rgba(6,10,20,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink)}
+.brand img{width:30px;height:30px;border-radius:8px}
+.nav-links{display:flex;align-items:center;gap:16px;font-size:13.5px;font-weight:600;flex-wrap:wrap}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+.lang-pill{border:1px solid var(--border);padding:4px 10px;border-radius:999px;font-size:12px;color:var(--ink)!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:800;font-size:14px;border:1px solid transparent;transition:all .14s}
+.btn:hover{text-decoration:none;filter:brightness(1.08);transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,#0284c7,#4f46e5);color:#fff;box-shadow:0 10px 28px rgba(14,165,233,.28)}
+.btn-outline{background:var(--surface);color:var(--ink);border-color:var(--border)}
+.btn-sm{padding:7px 14px;font-size:12.5px;border-radius:8px}
+.hero{padding:60px 0 44px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(56,189,248,.16),transparent 58%)}
+.eyebrow{display:inline-flex;padding:5px 13px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(16,185,129,.12);color:var(--emerald);border:1px solid rgba(16,185,129,.32);margin-bottom:16px}
+h1{font-size:clamp(28px,4.8vw,46px);line-height:1.15;letter-spacing:-.025em;max-width:860px;margin:0 auto 14px}
+.grad{background:linear-gradient(135deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lead{font-size:16.5px;color:var(--muted);max-width:740px;margin:0 auto 24px}
+.hero-cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.hero-media{max-width:960px;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid var(--border);box-shadow:0 28px 80px rgba(0,0,0,.6)}
+.hero-media img{width:100%;height:auto;display:block}
+section{padding:52px 0;border-top:1px solid rgba(148,163,184,.08)}
+h2{font-size:clamp(23px,3vw,30px);text-align:center;margin-bottom:10px}
+.sec-sub{color:var(--muted);text-align:center;max-width:680px;margin:0 auto 28px;font-size:14.5px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:15.5px}
+.card p{font-size:13.5px;color:var(--muted)}
+.tag{display:inline-block;width:fit-content;font-size:10.5px;font-weight:800;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--accent)}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}
+.price-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 18px;display:flex;flex-direction:column;gap:9px}
+.price-card.featured{border-color:rgba(245,158,11,.65);background:linear-gradient(180deg,rgba(245,158,11,.12),var(--surface))}
+.price-val{font-size:30px;font-weight:900}
+.price-val span{font-size:13px;color:var(--muted);font-weight:600}
+.price-card ul{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--muted);margin:8px 0 14px;flex:1}
+.price-card li::before{content:"✓ ";color:var(--emerald);font-weight:800}
+.faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:15px 18px}
+summary{font-weight:700;font-size:15px;cursor:pointer}
+details p{margin-top:9px;font-size:13.5px;color:var(--muted)}
+footer{border-top:1px solid var(--border);padding:30px 0;font-size:13px;color:var(--muted)}
+.foot-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="./vi.html"><img src="./assets/icon.png" alt="Reme" width="30" height="30"><span>Reme Vault</span></a>
+    <nav class="nav-links">
+      <a href="#tinh-nang">Tính năng</a>
+      <a href="#bao-mat">Bảo mật</a>
+      <a href="#bang-gia">Bảng giá</a>
+      <a href="#faq">Hỏi đáp</a>
+      <a class="lang-pill" href="./" hreflang="en">🇺🇸 English</a>
+      <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn" target="_blank" rel="noopener">Cài trên Chrome (Miễn phí)</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="border-top:none">
+    <div class="container">
+      <div class="eyebrow">Zero-Knowledge AES-256-GCM · 2FA TOTP Miễn Phí · Chrome &amp; Edge</div>
+      <h1>Quản Lý Mật Khẩu, <span class="grad">2FA &amp; Thẻ Visa</span> Tốc Độ Chuẩn Bitwarden</h1>
+      <p class="lead">Tự động điền tài khoản, sinh mã 2FA 6 số ngay trên trình duyệt, gợi ý mật khẩu mạnh điền luôn ô Xác nhận, lưu thẻ Visa/Mastercard mã hóa AES-256 và ghim nổi <strong>Always on Top</strong> trên mọi ứng dụng.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn" target="_blank" rel="noopener">Cài Đặt Từ Chrome Web Store</a>
+        <a class="btn btn-outline" href="#bao-mat">Xem Kiến Trúc Bảo Mật</a>
+      </div>
+      <div class="hero-media">
+        <img src="./assets/01-popup-2fa-autofill.png" alt="Giao diện Reme quản lý mật khẩu và sinh mã 2FA TOTP trên Chrome" width="1280" height="800" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section id="tinh-nang">
+    <div class="container">
+      <h2>Mượt Như Bitwarden — Tối Ưu Cho Công Việc Hàng Ngày</h2>
+      <p class="sec-sub">Dành cho người dùng ChatGPT, Claude, Gemini, lập trình viên và bất kỳ ai muốn đăng nhập nhanh mà không phải cầm điện thoại lấy mã 2FA.</p>
+      <div class="grid-3">
+        <article class="card"><span class="tag">Tự Động Điền</span><h3>Tự Xổ Menu, Auto-Login ⚡ &amp; Ctrl+Shift+L</h3><p>Click vào ô Email/Password là tự gợi ý tài khoản khớp, hỗ trợ nút ⚡ tự điền + đăng nhập 1 chạm và phím tắt xoay vòng nhiều tài khoản.</p></article>
+        <article class="card"><span class="tag">2FA Miễn Phí</span><h3>Tích Hợp Sẵn 2FA TOTP 6 Số</h3><p>Đếm ngược 30 giây theo thời gian thực, tự hiệu chỉnh lệch đồng hồ, điền 6 ô OTP rời và tự động copy mã 2FA khi đăng nhập 2 bước.</p></article>
+        <article class="card"><span class="tag">Strong Password</span><h3>Tự Gợi Ý Mật Khẩu Mạnh + Confirm</h3><p>Tự phát hiện form Đăng ký / Đổi mật khẩu để gợi ý mật khẩu 18 ký tự và tự điền khớp cả 2 ô Password &amp; Confirm Password.</p></article>
+        <article class="card"><span class="tag">2-Step Save</span><h3>Tự Nhớ Đăng Nhập 1 Bước &amp; 2 Bước</h3><p>Ghi nhớ Email bước 1 (Google, ChatGPT, Microsoft) ghép Password bước 2, giữ thanh Save/Update kể cả sau khi chuyển trang.</p></article>
+        <article class="card"><span class="tag">Thẻ Thanh Toán</span><h3>Lưu &amp; Điền Thẻ Visa / Mastercard / JCB</h3><p>Kiểm tra chuẩn Luhn Mod-10, chỉ chạy trên HTTPS, luôn hỏi xác nhận trước khi lưu và không bao giờ tự bấm nút Thanh toán.</p></article>
+        <article class="card"><span class="tag">3 Chế Độ Cửa Sổ</span><h3>Side Panel · Pop-Out · Always on Top</h3><p>Ghim cố định bên cạnh tab Chrome, tách cửa sổ rời kiểu Bitwarden, hoặc khóa nổi Always on Top trên mọi ứng dụng Windows/macOS.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="bao-mat">
+    <div class="container">
+      <h2>Bảo Mật Đa Lớp Zero-Knowledge</h2>
+      <p class="sec-sub">Mật khẩu, mã 2FA và thẻ thanh toán của bạn được mã hóa ngay trên máy — máy chủ Reme không bao giờ nhìn thấy.</p>
+      <div class="grid-3">
+        <article class="card"><h3>AES-256-GCM v2 + AAD + PBKDF2 600.000</h3><p>Mỗi bản lưu tạo IV 12-byte ngẫu nhiên và ràng buộc ngữ cảnh AAD riêng cho Logins và Cards, chống tráo hoặc sửa bản mã.</p></article>
+        <article class="card"><h3>Chống Phishing, Clickjacking &amp; HTTP Downgrade</h3><p>Chặn điền vào ô ẩn <code>opacity:0</code>, chặn form gửi sang domain lạ, cảnh báo tên miền giả mạo Punycode (<code>xn--</code>) và cô lập <code>github.io</code> / <code>com.vn</code>.</p></article>
+        <article class="card"><h3>Kiểm Toán Bảo Mật Offline &amp; Tự Xóa Clipboard</h3><p>Chấm điểm Security Health 0–100 ngay trên máy, khóa chờ chống dò mật khẩu chính, tự xóa clipboard sau 45s và đổi Master Passphrase nguyên tử.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="bang-gia">
+    <div class="container">
+      <h2>Bảng Giá Minh Bạch Qua PayPal</h2>
+      <p class="sec-sub">Dùng miễn phí mãi mãi hoặc nâng cấp Pro để mở không giới hạn tài khoản &amp; đồng bộ Google mã hóa AES-256.</p>
+      <div class="pricing">
+        <div class="price-card"><span class="tag">Cơ bản</span><h3>Miễn phí</h3><div class="price-val">$0 <span>mãi mãi</span></div><ul><li>Tối đa 5 tài khoản &amp; 2 thẻ thanh toán</li><li>Đầy đủ 2FA TOTP &amp; tự động điền</li><li>Side Panel, Pop-out &amp; Always on Top</li><li>Sao lưu JSON mã hóa &amp; Security Health</li></ul><a class="btn btn-outline" href="https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn" target="_blank" rel="noopener">Cài Miễn Phí</a></div>
+        <div class="price-card"><span class="tag">Linh hoạt</span><h3>Pro Tháng</h3><div class="price-val">$2.99 <span>/ tháng</span></div><ul><li>Không giới hạn tài khoản, 2FA &amp; thẻ</li><li>Đồng bộ Google mã hóa (Zero-Knowledge)</li><li>Đi theo tài khoản Google hoặc Profile</li><li>Hủy bất cứ lúc nào trên PayPal</li></ul><a class="btn btn-outline" href="https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn" target="_blank" rel="noopener">Cài Reme</a></div>
+        <div class="price-card"><span class="tag" style="background:rgba(16,185,129,.16);color:#34d399">Tiết kiệm 72%</span><h3>Pro Năm</h3><div class="price-val">$10 <span>/ năm</span></div><ul><li>Đầy đủ mọi tính năng Pro</li><li>Chỉ ~$0.83/tháng khi trả theo năm</li><li>Đồng bộ mã hóa nhiều máy tính</li><li>Kèm mã khôi phục REME dự phòng</li></ul><a class="btn btn-outline" href="https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn" target="_blank" rel="noopener">Cài Reme</a></div>
+        <div class="price-card featured"><span class="tag" style="background:#f59e0b;color:#090d16">Đáng mua nhất</span><h3>Pro Vĩnh Viễn</h3><div class="price-val">$19.99 <span>trả 1 lần</span></div><ul><li>Trả đúng 1 lần, sở hữu trọn đời</li><li>Không giới hạn mật khẩu, 2FA &amp; thẻ Visa</li><li>Đồng bộ Google mã hóa AES-256</li><li>Không gia hạn, không phí ẩn</li></ul><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn" target="_blank" rel="noopener">Cài &amp; Mở Khóa Trọn Đời</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <h2>Câu Hỏi Thường Gặp</h2>
+      <div class="faq">
+        <details open><summary>Reme có thực sự bảo mật Zero-Knowledge không?</summary><p>Có. Toàn bộ dữ liệu được mã hóa AES-256-GCM (AAD v2) + PBKDF2 600.000 vòng trực tiếp trên máy bạn. Unik Studio không bao giờ thấy mật khẩu chính, mật khẩu web, mã 2FA hay số thẻ Visa của bạn.</p></details>
+        <details><summary>Nhập dữ liệu từ Chrome hoặc Bitwarden sang Reme có dễ không?</summary><p>Chỉ 1 bước: vào Dashboard hoặc Settings của Reme → bấm <strong>Import</strong> rồi chọn file Chrome <code>.csv</code> hoặc Bitwarden <code>.json</code> (hoặc dán hàng loạt định dạng <code>email|password|2fa</code>).</p></details>
+        <details><summary>Nếu hết hạn gói Pro Tháng/Năm thì tài khoản đã lưu có bị mất không?</summary><p>Tuyệt đối không. Mọi tài khoản, mã 2FA và thẻ đã lưu vẫn xem, copy, tự điền và xuất backup bình thường.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot-inner">
+    <div><strong>Reme — Password &amp; 2FA Vault</strong> · Unik Studio · Liên hệ: <a href="mailto:paulthien97@gmail.com">paulthien97@gmail.com</a></div>
+    <div class="foot-links">
+      <a href="./">English</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms</a>
+      <a href="./support.html">Support</a>
+      <a href="https://chromewebstore.google.com/detail/kbakcdfkipnmbnmjifmbkaemnihhomcn" target="_blank" rel="noopener">Chrome Web Store</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
